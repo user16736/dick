@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rampart Rush</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div id="cross">+</div>
+    <div id="fps"></div>
+    <div id="top"><button id="btnReset"></button><button id="btnEnv"></button><button id="btnSky"></button></div>
+    <div id="bottom"><div id="info"></div><div id="slots"></div></div>
+  </div>
+
+  <div id="menu">
+    <h1>RAMPART<br>RUSH</h1>
+    <nav><button id="play">PLAY</button><button id="tabSkins">SKINS</button><button id="tabSettings">SETTINGS</button></nav>
+    <section id="skins" hidden></section>
+    <section id="settings" hidden></section>
+  </div>
+
+  <div id="pause" hidden>
+    <button id="resume">RESUME (click)</button>
+    <button id="quit">MAIN MENU</button>
+  </div>
+
+  <p id="error" hidden></p>
+  <script>
+    const show = (text) => { const e = document.getElementById('error'); e.hidden = false; e.textContent = text; };
+    if (location.protocol === 'file:') show('Open this through a web address (Vercel or a local server), not by double-clicking the file.');
+    addEventListener('error', (e) => show('Error: ' + e.message));
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
